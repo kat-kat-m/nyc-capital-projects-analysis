@@ -2,7 +2,7 @@ const projects = JSON.parse(document.getElementById("projectData").textContent);
 let page = 0,
   filtered = [],
   pageSize = 30;
-function history(p) {
+function projectHistory(p) {
   return [
     "agency_project_name",
     "fms_project_name",
@@ -94,7 +94,7 @@ function render() {
         '<p class="small">' +
         esc(p.classification_basis) +
         "</p></td><td><details><summary>Full text evidence across history</summary>" +
-        history(p) +
+        projectHistory(p) +
         "</details></td></tr>"
       );
     })

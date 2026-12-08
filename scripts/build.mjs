@@ -60,3 +60,10 @@ if (process.argv.includes("--check")) {
     `Built ${manifest.output}; preserved ${payloads.size} embedded datasets.`,
   );
 }
+
+const chartSource = await read("src/chart-view.html");
+if (process.argv.includes("--check")) {
+  if (chartSource !== (await read("docs/charts.html")))
+    throw new Error("Published charts are stale. Run npm run build.");
+} else
+  await writeFile(path.join(root, "docs/charts.html"), chartSource, "utf8");

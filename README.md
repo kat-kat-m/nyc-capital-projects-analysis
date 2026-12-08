@@ -1,61 +1,39 @@
 # NYC Capital Projects Analysis
 
-An interactive report exploring New York City's capital-project portfolio, infrastructure assets, budgets, schedules and forecast-change risk.
+An interactive report of NYC capital-project classifications, Infrastructure typologies, budgets and schedules.
 
-**[Explore the report](https://kitty-kat-m.github.io/nyc-capital-projects-analysis/)** · [Suggest a correction](https://github.com/kitty-kat-m/nyc-capital-projects-analysis/issues/new/choose)
+**[Open the report](https://kat-kat-m.github.io/nyc-capital-projects-analysis/)** · [Open the latest charts](https://kat-kat-m.github.io/nyc-capital-projects-analysis/charts.html?view=overview)
 
-## Project scope
+## Current publication · 8 December 2026
 
-The master roster contains **3,618 unique PIDs: 2,300 Infrastructure and 1,318 Public Building**. The available reporting history spans **May 2023–May 2026**, across ten reporting periods. Each analysis states its own eligible sample.
+The report retains **3,618 master PIDs: 2,300 Infrastructure and 1,318 Public Building**. Its current reporting window is May 2023–May 2026, across ten reporting periods. Each chart states its own eligible sample; this is a presentation update, not a fresh source-data download.
 
-The report has seven tabs:
+The seven tabs are Classification Model, Infrastructure Typology, Infrastructure Overview, Budget Analysis, Schedule Analysis, Historical Data and Data Definitions. **Predictive Analysis has been removed from this release**, including its runtime scripts and embedded model-result payloads.
 
-| Tab                     | What it covers                                                         |
-| ----------------------- | ---------------------------------------------------------------------- |
-| Classification Model    | Infrastructure and Public Building assignments and supporting evidence |
-| Infrastructure Typology | Asset categories, project search and unresolved decisions              |
-| Infrastructure Overview | Sponsors, locations, phases and recorded reasons for delay             |
-| Budget Analysis         | Reported budgets, spending and budget revisions                        |
-| Schedule Analysis       | Phase durations and changes in expected completion dates               |
-| Predictive Analysis     | Historical testing of project review lists for later forecast changes  |
-| Data Definitions        | Source fields, derived measures and interpretation                     |
+Overview, Budget and Schedule now use the reviewed Infrastructure presentation charts. This includes the teammate's five final budget charts, the revised schedule callouts, row-relative delay-reason highlights and updated Key Findings. The historical-data pilot remains separate from the current roster and analysis.
 
-A **PID identifies a schedule**. A **budget record is identified separately by budget-holding agency and FMS ID**. These records can have many-to-many links; project counts and financial totals need different aggregation rules.
+A PID identifies a schedule. A financial record is identified by managing agency and FMS ID; the links can be many-to-many. Counts and financial totals require different aggregation rules. A forecast moving later is not proof of final lateness against an approved original deadline.
 
-## What this project demonstrates
+## Build and check
 
-- Reconciliation of a classified project roster with MCP-accessed records.
-- Asset categorisation supported by project descriptions and linked information.
-- Interactive D3 charts, searchable tables and explicit calculation notes.
-- Historical predictive evaluation that uses earlier information to assess later outcomes.
-- A portable HTML report with readable source, a repeatable build and browser checks.
-
-## Read the findings carefully
-
-The predictive model estimates whether an expected finish date will move later at the next report. It does not establish final lateness against an original approved deadline. Its review list supports human investigation; scores are not calibrated probabilities. See [Methodology](METHODOLOGY.md) for the current evaluation and limitations.
-
-## Run locally
-
-Open `docs/index.html` in a browser. The report includes its data and D3 library and can be shared as a single HTML file.
-
-To edit the maintained source, use Node.js 22 or later:
+Requires Node.js 22 or later:
 
 ```sh
 npm ci
 npm run build
 npm run check
-npx playwright install chromium
 npm test
 ```
 
-The build preserves the current embedded report data; it does not download data or retrain models. Edit `src/`, then rebuild. Avoid editing the generated HTML directly.
+GitHub Pages serves `docs/` on `main`. `docs/index.html` is the report and `docs/charts.html` provides the isolated interactive chart views. Open the report over a local web server when testing embedded charts; the chart file can also be opened on its own.
 
-## Repository guide
+## Documentation
 
-- [Architecture](ARCHITECTURE.md): source files and build process.
-- [Methodology](METHODOLOGY.md): units, calculations and predictive evaluation.
-- [Data provenance](DATA_PROVENANCE.md): inputs, coverage and reproducibility boundaries.
-- [Contributing](CONTRIBUTING.md): feedback, review and publishing.
-- [Third-party notices](THIRD_PARTY_NOTICES.md): bundled library attribution.
+- [Architecture](ARCHITECTURE.md): source, chart integration and build.
+- [Methodology](METHODOLOGY.md): units, samples and chart definitions.
+- [Data provenance](DATA_PROVENANCE.md): coverage and publication boundaries.
+- [Contributing](CONTRIBUTING.md): editing, validation and release.
+- [Release notes](CHANGELOG.md): current update.
+- [Third-party notices](THIRD_PARTY_NOTICES.md): library attribution.
 
-Private source documents, audit packages, detailed exports and working backups are not distributed in this repository. This portfolio presents collaborative analysis; it does not claim sole authorship of the underlying public data or team contributions.
+This is collaborative analysis of public records. Private workbooks, raw exports, audit archives, correspondence, local backups and site-visit photographs are not included in this release.

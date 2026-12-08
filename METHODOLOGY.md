@@ -2,51 +2,36 @@
 
 ## Classification and units
 
-The supplied master roster determines the main Infrastructure/Public Building assignments. MCP-accessed descriptions and related records provide supporting evidence. Infrastructure typologies use the principal asset and described work; unresolved typologies remain distinguishable from unresolved main classifications.
+The master roster contains 3,618 unique PIDs: 2,300 Infrastructure and 1,318 Public Building. Infrastructure typologies cover 2,253 PIDs, with 47 unassigned. Project names, scope, linked budget names and ten-year-plan categories inform classification; the decision reason records the evidence. Main classifications and typologies are distinct decisions.
 
-The current roster contains 3,618 unique PIDs, of which 2,300 are Infrastructure. Of the Infrastructure PIDs, 2,253 have assigned typologies and 47 remain unresolved. Typology-based graphs omit the unresolved category where specified; omission does not remove those PIDs from the master roster.
+A PID identifies a schedule. Financial records use managing agency plus FMS ID. Links are many-to-many. Shared funding is not silently allocated between projects. Missing records do not become zeros or unchanged forecasts.
 
-A PID identifies a schedule. Financial records use budget-holding agency plus FMS ID, and links to PIDs can be many-to-many. Shared funding is not silently allocated across projects. Financial charts specify the eligible link and completeness rules; their totals must not be assumed to cover every PID.
+## Portfolio charts
 
-## Descriptive analysis
+Geography counts all recorded phases, while a phase chart uses its displayed categories and stated sample. The location chart shows the five named boroughs; Citywide and other locations are not displayed. Phase snapshots vary in reporting coverage and are not counts of phase completions. The over-time chart groups Completed with Close-out: 19 in May 2023 and 444 in May 2026. Project counts and portfolio shares use the denominator stated by each chart.
 
-The default portfolio view counts a PID once using its latest available record. Historical charts count observations within each reporting period, so the same PID can recur across periods. Missing values remain missing. Sample sizes differ according to the dates, measures and links a chart requires.
+## Budget charts
 
-Completed phase duration is actual end minus actual start in days. Forecast-based project duration is an estimate from actual design start to forecast completion. Forecast movement measures a change in expected dates, not verified lateness against an original approved baseline. Budget revision measures a change in the reported budget, not a final cost overrun. Spending share is not physical completion.
+The five charts use the teammate's final December budget presentation and its saved chart inputs. The typology chart compares included project counts with **total budget**, not spending to date: 1,844 PIDs, 2,070 distinct funding lines and $49.58B. Its exclusive-link sample differs from the sponsor comparison, which permits funding shared only within Infrastructure and counts each line once.
 
-## Predictive analysis
+The sponsor comparison uses 2,131 funding lines with a valid earlier baseline. First-recorded dates vary and are not necessarily original approved budgets. The stage chart uses 1,796 project-level observations; the current stage does not identify when a budget change arose.
 
-The main random forest predicts whether a project's forecast completion date moves later at the next reporting observation. Six historical assessments cover outcome reports from September 2024 to May 2026. For each assessment, learning uses earlier outcomes; information available after the prediction date is not supplied as an input.
+The construction scatter uses 298 eligible PIDs; its typology view omits groups below five projects and uses 287 PIDs in 12 groups. Time used and budget spent are different measures, not physical completion.
 
-The forest uses 250 trees, maximum depth 6, minimum leaf size 20 and random seed 19. Inputs include earlier schedule movements, phase timing, days to forecast completion, budgets, spending, agencies, borough and funding-link information. Current typology labels group the results; they are not model inputs.
+Budget versus Schedule uses the **same 909 in-progress PIDs** for median project budgets and median scheduled durations, grouped into 15 typologies with at least five observations. Budget is a project median, not a typology sum. Scheduled duration runs from actual Design start to the recorded completion forecast. Read the individual Notes buttons for the complete exclusions.
 
-At the default review capacity, the highest-scoring 20% are flagged separately within each assessment. The pooled results contain repeated project/report comparisons, not 5,412 different projects:
+## Schedule charts
 
-| Measure                                    | Main forecast-movement model | Separate 90-day-setback model |
-| ------------------------------------------ | ---------------------------: | ----------------------------: |
-| Eligible comparisons                       |                        5,412 |                         5,412 |
-| Observed target events                     |                        1,533 |                         1,097 |
-| Review flags                               |                        1,085 |                         1,085 |
-| Correct flags                              |                          584 |                           419 |
-| Share of flags correct (precision)         |                        53.8% |                         38.6% |
-| Share with the target overall              |                        28.3% |                         20.3% |
-| Share of target events identified (recall) |                        38.1% |                         38.2% |
+- Completed phase duration is actual end minus actual start. Valid dates are ordered and no later than the report month. Median completed Construction is 424 days across 749 phases; this is not whole-project completion time.
+- Estimated total duration is actual Design start to forecast completion in May 2026. There are 1,446 eligible PIDs, median 2,004 days (5.5 years), and 223 timelines of at least ten years. Bridge, wastewater, sewer, water-supply and roadway types account for 161 of those 223 (72%).
+- Forecast movement is latest minus first usable recorded forecast, one comparison per eligible PID. Of 1,004 PIDs, 698 (69.5%) moved later. The first recorded forecast is not necessarily the original approved deadline. Water supply is 38/39 (97%); forestry/habitat is 28/69 (41%). These are descriptive samples, not causal performance rankings.
+- Of the 698 later forecasts, 428 moved by over one year and 87 by over three years. Proportional comparisons must use the eligible denominator for each group, not portfolio counts alone.
+- Construction-duration bars and median forecast-movement lines use different eligible projects and separate axes. They cannot be added or treated as matched-project delay comparisons. Typologies with fewer than five completed Construction observations are omitted.
+- The phase comparison shows Design (305/448) and Construction (256/358). Phase is the latest recorded phase, not necessarily where a forecast change originated.
+- Delay-reason counts retain each PID once per distinct recorded reason across reporting history. One PID can have multiple reasons. The heatmap highlights each typology's maximum, including ties; shading is relative within each row. It does not compare rates or duration across types.
 
-For the main model, 501 flags do not move later and 949 later changes are missed. The previous-slip rule identifies 450 later changes at the same pooled review capacity. The 90-day target uses a separately trained model with the same modelling approach; it is not the same fitted forest with its output relabelled.
+## Scope and limits
 
-The report also offers 10% and 30% review capacities. The supplementary budget, same-phase, earlier-reason and completed-duration experiments now have their own expanding-window assessments across the same six outcome reports. Each has a different sample and target; their results do not inherit the main model's performance.
+Predictive Analysis is removed from the public report. No model has been retrained or re-evaluated for this release. The separate historical-data pilot retains its stated source and provisional classification limits; it does not silently add records to the current roster.
 
-| Additional experiment                        | Expanded result                                                                            | Interpretation                                                                                     |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| Budget increase of both at least 10% and $1m | 161 correct flags out of 2,152 (7.5%); 364 events across 10,745 funding-record comparisons | Better than the simple rule, but 1,991 false alarms                                                |
-| Remain active in the same phase              | 1,118/1,155 flags correct (96.8%); overall persistence 86.7%                               | Persistence is common and does not establish delay                                                 |
-| Add earlier reasons                          | 578 correct flags versus 584 without, for the same 1,085 flags                             | No demonstrated gain; the paired PID-bootstrap range for the difference includes zero              |
-| Completed-phase duration                     | Mean error 346 days versus 404 for a phase benchmark, across 708 completed phases          | Better than a simple benchmark but still broad errors; 76.1% coverage for an intended 80% interval |
-
-On the unchanged January–May 2026 test, adding the latest earlier training period leaves budget correct flags at 21, changes phase correct flags from 193 to 192, and removes the earlier-reason gain (both models find 80 changes). Duration mean error changes from 320 to 321 days, while interval coverage improves from 70.5% to 74.7%. The pooled six-period population is different from the original single test, so differences between them cannot be attributed solely to added training data.
-
-## Interpretation and limits
-
-These are historical screening tests, not live deployment results. The same PID may appear in earlier learning records and later assessments. Scores order projects for review and are not calibrated probabilities. The report does not establish final lateness or causal drivers of delay. Rolling results vary with the reporting period, and the historical periods have been examined during development; assessment on a genuinely new report remains valuable.
-
-Exact chart inputs, exclusions and calculations appear in each chart's expandable notes. The private audit material is needed to reproduce data preparation and model fitting; the public build reproduces the report presentation from its saved data.
+These are saved reporting observations, not a complete census of NYC completions. Phase duration, forecast movement, recorded spending and budget changes answer different questions. They do not establish final lateness, final cost overruns or the causes of delay.

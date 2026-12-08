@@ -1,7 +1,7 @@
 # Published report
 
-[Open the interactive report](https://kitty-kat-m.github.io/nyc-capital-projects-analysis/).
+[Open the report](https://kat-kat-m.github.io/nyc-capital-projects-analysis/).
 
-`index.html` is the generated, self-contained GitHub Pages report. It includes the saved data, styles and chart library, so the same file can be opened locally.
+`index.html` contains the seven-tab report. `charts.html` contains the latest interactive Overview, Budget and Schedule charts, selected by its `view` query parameter. Both are generated from maintained files in `src/`; run `npm run build` to update them together.
 
-Edit the maintained files in `src/` and run `npm run build`; do not maintain a second copy by hand. See [Architecture](../ARCHITECTURE.md) and [Contributing](../CONTRIBUTING.md).
+The 8 December 2026 release removes Predictive Analysis and publishes the reviewed chart updates. It does not include Excel workbooks, raw exports or site photographs. See [Architecture](../ARCHITECTURE.md), [Methodology](../METHODOLOGY.md) and [Release notes](../CHANGELOG.md).

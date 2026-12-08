@@ -2,3 +2,7 @@ docs/index.html
 src/vendor/
 node_modules/
 package-lock.json
+
+# Reviewed self-contained chart snapshot and generated chart view
+src/chart-view.html
+docs/charts.html
