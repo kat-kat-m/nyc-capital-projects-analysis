@@ -1,29 +1,19 @@
-# Contributing
+# Contributing and publishing
 
-## Suggest a correction
+## Corrections
 
-Use the Report feedback issue template. Include the tab, chart title, proposed change and supporting evidence. Do not include personal contact information or private source files. Comments belong in GitHub Issues or pull requests; the published report itself is a viewing page.
+Use GitHub Issues or a pull request. Identify the tab/chart, proposed correction and supporting evidence. Keep private source files and personal contact information out of issues.
 
-## Make an update
+## Update process
 
-1. Pull the latest `main` and create a branch.
-2. Edit the appropriate file in `src/`; consult [Architecture](ARCHITECTURE.md).
-3. Run `npm run build` and `npm run check`.
-4. Open `docs/index.html` and check the affected tabs. Run `npm test` for behaviour or layout changes.
-5. Commit both the maintained source and generated report. Open a pull request describing the change, its effect and validation.
+1. Fetch `main` and work on a separate branch.
+2. Edit maintained files under `src/`. Chart updates belong in `src/chart-view.html`; preserve the reviewed data, eligible samples and Notes.
+3. Run `npm run build`, `npm run check` and `npm test`.
+4. Inspect changed chart previews and review the source/generated diff.
+5. Stage an explicit file list. Confirm no workbook, raw export, archive, photograph, personal correspondence or local path is included.
+6. Open a pull request and merge the authorised change. GitHub Pages serves `docs/` on `main`.
+7. Check the deployment status and fetch the live report and chart view. The report URL remains https://kat-kat-m.github.io/nyc-capital-projects-analysis/.
 
-Keep commentary concise. Put field definitions, formulas, sample exclusions and detailed tables in the chart's data-notes dropdown. A changed result must be accompanied by its data source and calculation rule.
+Commit source and both generated HTML outputs together. Do not edit `docs/` independently or reintroduce the removed predictive tab as a hidden section. The classification roster and historical pilot require separate analytical review before their data are changed.
 
-The build reads existing embedded datasets from `docs/index.html`. For an approved replacement report, `node scripts/build.mjs --data-from /path/to/report.html` can preserve its five expected datasets while applying the maintained presentation. This is not a dataset reconciliation or model-training command: validate any replacement separately.
-
-## Publish
-
-GitHub Pages serves `docs/` on `main`. Merge a reviewed change, check the Pages build, then confirm the published report displays correctly. The website link remains the same.
-
-Write access is managed by the repository owner through GitHub's collaborator settings. Visitors can submit issues or propose changes through a fork.
-
-## Privacy and attribution
-
-Keep audit ZIPs, source workbooks, raw exports, personal emails and local computer paths out of commits. Use a GitHub no-reply address. Preserve required third-party licence notices and public-data attribution.
-
-The repository's earlier history was replaced for privacy in November 2026. Collaborators holding an older clone should re-clone and transfer only reviewed, unpublished work; do not restore old branches or files.
+Use a GitHub no-reply commit address. Preserve third-party licence notices and attribution to public sources and team contributions. Earlier privacy-cleaned history must not be restored from an old clone.

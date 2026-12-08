@@ -34,23 +34,26 @@ assert.equal(
 );
 assert.equal(types.length, 2300);
 assert.equal(types.filter((row) => !row.proposed_typology).length, 47);
-const folds = data.get("rolling-model-data").folds;
-assert.equal(folds.length, 6);
-assert.equal(
-  folds.reduce((sum, fold) => sum + fold.n, 0),
-  5412,
+assert.ok(!html.includes('id="tab-predictive"'));
+assert.ok(!html.includes('id="panel-predictive"'));
+assert.ok(
+  !data.has("rolling-model-data") && !data.has("additional-prediction-data"),
 );
-assert.equal(
-  folds.reduce((sum, fold) => sum + fold.events, 0),
-  1533,
-);
-assert.equal(
-  folds.reduce((sum, fold) => sum + fold.sizes[20].flagged, 0),
-  1085,
-);
-assert.equal(
-  folds.reduce((sum, fold) => sum + fold.sizes[20].correct, 0),
-  584,
+for (const view of ["overview", "budget", "schedule"])
+  assert.ok(html.includes("charts.html?view=" + view));
+const charts = await readFile(path.join(root, "docs/charts.html"), "utf8");
+for (const id of [
+  "key-findings",
+  "pipeline-chart",
+  "c1",
+  "c5",
+  "combined-duration",
+  "a-14",
+])
+  assert.ok(charts.includes('id="' + id + '"'));
+assert.ok(
+  !/data:image\//i.test(charts),
+  "Site photos must not be included in the chart export.",
 );
 for (const id of [
   "earlier-fixed-model",
@@ -64,5 +67,5 @@ assert.ok(
   "Portable report unexpectedly needs a remote script.",
 );
 console.log(
-  "Syntax, embedded datasets, roster counts and rolling results passed.",
+  "Syntax, roster counts, latest chart views and predictive-section removal passed.",
 );

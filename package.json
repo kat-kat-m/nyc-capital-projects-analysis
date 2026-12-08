@@ -9,10 +9,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check && node scripts/check.mjs",
-    "test": "node tests/report.spec.mjs",
+    "test": "node tests/release.spec.mjs",
     "format": "prettier --write src/report.html src/manifest.json src/js src/styles scripts tests README.md CONTRIBUTING.md docs/README.md METHODOLOGY.md ARCHITECTURE.md DATA_PROVENANCE.md THIRD_PARTY_NOTICES.md package.json"
   },
   "devDependencies": {
+    "jsdom": "^26.1.0",
     "playwright": "1.62.1",
     "prettier": "3.6.2"
   }

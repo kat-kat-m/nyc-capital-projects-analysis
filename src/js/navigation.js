@@ -4,7 +4,6 @@ const sections = [
   "overview",
   "pid-budget",
   "schedule",
-  "predictive",
   "historical",
   "definitions",
 ];
@@ -20,9 +19,11 @@ function selectTab(name) {
   }
   if (name === "overview" && window.renderDescriptive)
     window.renderDescriptive();
-  if (name === "predictive" && window.renderPredictive)
-    window.renderPredictive();
-  if (name === "historical" && window.renderHistorical) window.renderHistorical();
+
+  if (name === "historical" && window.renderHistorical)
+    window.renderHistorical();
+  const frame = document.querySelector("#panel-" + name + " .chart-view-frame");
+  if (frame && !frame.getAttribute("src")) frame.src = frame.dataset.src;
   location.hash = name;
 }
 for (const name of sections) {
@@ -57,7 +58,8 @@ for (const b of document.querySelectorAll(".typology-count"))
   };
 renderTypologies();
 let initialTab = location.hash.slice(1);
-if (initialTab === "analysis") initialTab = "overview";
+if (initialTab === "analysis" || initialTab === "predictive")
+  initialTab = "overview";
 if (initialTab === "budget") initialTab = "pid-budget";
 selectTab(sections.includes(initialTab) ? initialTab : "classification");
 
@@ -79,4 +81,21 @@ document.querySelectorAll("table").forEach((t) => {
     t.parentNode.insertBefore(wrap, t);
     wrap.appendChild(t);
   }
+});
+
+// Only accept resize messages from one of this report's embedded chart windows.
+addEventListener("message", (event) => {
+  if (event.origin !== location.origin) return;
+  const message = event.data;
+  if (!message || message.type !== "nyc-chart-height") return;
+  const frame = [...document.querySelectorAll(".chart-view-frame")].find(
+    (f) => f.contentWindow === event.source && f.dataset.view === message.view,
+  );
+  if (
+    frame &&
+    Number.isFinite(message.height) &&
+    message.height >= 400 &&
+    message.height <= 25000
+  )
+    frame.style.height = message.height + "px";
 });
