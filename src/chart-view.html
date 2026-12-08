@@ -639,7 +639,7 @@ d3.selectAll('.foot button').on('click',function(){const n=d3.select('#'+this.da
     const x=d3.scaleLinear().domain([0,Math.max(1,Math.ceil(d3.max(rows,d=>Math.max(d.el,d.sp))*4)/4)]).range([m.l,W-m.r]);
     const y=d3.scaleBand().domain(rows.map(d=>d.k)).range([m.t,H-m.b]).padding(0.25);
     svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues([0,.25,.5,.75,1]).tickSize(-(H-m.b-m.t)).tickFormat(d3.format('.0%'))).call(g=>{g.select('.domain').remove();g.selectAll('line').attr('stroke','#eceff2');g.selectAll('text').attr('font-size',13).attr('fill','#6b7280');});
-    
+
     svg.append('text').attr('x',W-m.r+16).attr('y',m.t-12).attr('font-size',14).attr('font-weight',600).attr('fill','#6b7280').text('Budget lag');
     [[mx,'Overall median time used: '+fPct(mx)],[my,'Overall median spent: '+fPct(my)]].forEach(([v,t],i)=>{
       svg.append('line').attr('x1',x(v)).attr('x2',x(v)).attr('y1',m.t-6).attr('y2',H-m.b).attr('stroke','#4e79a7').attr('stroke-width',2).attr('stroke-linecap','round').attr('stroke-dasharray','0.1 6');
